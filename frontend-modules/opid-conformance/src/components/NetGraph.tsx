@@ -81,12 +81,14 @@ export default function NetGraph({
         id: p.id,
         type: "place",
         position: at(p.id),
+        ...nodeSize({ kind: "place" }),
         data: { fill: colors.place(p.color), final: p.final ?? false },
       })),
       ...net.transitions.map((t) => ({
         id: t.id,
         type: "transition",
         position: at(t.id),
+        ...nodeSize({ kind: "transition", silent: t.silent ?? false }),
         data: { label: t.label, silent: t.silent ?? false },
       })),
     ];

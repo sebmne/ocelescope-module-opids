@@ -124,7 +124,7 @@ export default function OpidEditor() {
           <Tooltip
             content={
               sources.petriNets.length > 0
-                ? "Encode an object-centric Petri net (Remark 1)"
+                ? "Encode an object-centric Petri net"
                 : "No Petri net in the session yet, e.g. discover one in Ocelescope"
             }
           >
@@ -196,20 +196,6 @@ export default function OpidEditor() {
                 {saved ? "Saved" : "Save"}
               </Button>
             </Tooltip>
-            {saved && draft.savedId && (
-              <Button variant="soft" asChild>
-                <Link
-                  href={getModuleRoute({
-                    moduleName: "opidConformance",
-                    routeName: "alignments",
-                    query: { opid: draft.savedId },
-                  })}
-                >
-                  <GitCompareArrowsIcon size={16} />
-                  Align
-                </Link>
-              </Button>
-            )}
           </Flex>
           <Flex gap="4" align="start">
             <Box flexGrow="1" minWidth="0">

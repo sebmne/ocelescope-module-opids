@@ -29,8 +29,8 @@
 			<transition id="payment"><name><text>payment</text></name></transition>
 			<transition id="pick_item"><name><text>pick item</text></name></transition>
 			<transition id="ship"><name><text>ship</text></name></transition>
-			<arc source="new_order" target="orders" inscription="nu:order"/>
-			<arc source="new_product" target="products" inscription="nu:product"/>
+			<arc source="new_order" target="orders" inscription="nu_o:order"/>
+			<arc source="new_product" target="products" inscription="nu_p:product"/>
 			<arc source="orders" target="place_order" inscription="o:order"/>
 			<arc source="products" target="place_order" inscription="P:product LIST"/>
 			<arc source="place_order" target="placed" inscription="o:order"/>

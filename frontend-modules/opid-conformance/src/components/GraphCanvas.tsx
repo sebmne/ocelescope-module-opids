@@ -9,7 +9,6 @@ import {
   Panel,
   ReactFlow,
   ReactFlowProvider,
-  useNodesInitialized,
   useReactFlow,
   useStore,
 } from "@xyflow/react";
@@ -34,15 +33,16 @@ export interface GraphCanvasProps {
 // Small graphs are shown at their natural size rather than blown up.
 const FIT = { padding: 0.08, maxZoom: 1 };
 
-function FitOnChange({ layoutKey }: { layoutKey: string }) {
+function FitOnChange({ layoutKey, height }: { layoutKey: string; height: number }) {
   const { fitView } = useReactFlow();
-  // Fit once React Flow has measured the nodes, and again whenever the graph or the canvas's
-  // size changes.
-  const measured = useNodesInitialized();
+  // Fit whenever the graph or the canvas's size changes, a frame later, once React Flow knows
+  // the new size. Nodes come with their sizes, so this needs no measuring first.
   const size = useStore((state) => `${state.width}x${state.height}`);
   useEffect(() => {
-    if (measured && layoutKey && size) void fitView(FIT);
-  }, [measured, layoutKey, size, fitView]);
+    if (!layoutKey || !height) return;
+    const frame = requestAnimationFrame(() => void fitView(FIT));
+    return () => cancelAnimationFrame(frame);
+  }, [layoutKey, size, height, fitView]);
   return null;
 }
 
@@ -92,7 +92,7 @@ export default function GraphCanvas({
             onPaneClick={onPaneClick}
             proOptions={{ hideAttribution: true }}
           >
-            <FitOnChange layoutKey={layoutKey} />
+            <FitOnChange layoutKey={layoutKey} height={height} />
             <Background gap={24} size={1} />
             <Controls showInteractive={false} />
             {overlay && <Panel position="top-left">{overlay}</Panel>}

@@ -62,6 +62,8 @@ export default function AlignmentGraph({
             id: String(move.position),
             type: "move",
             position: positions[String(move.position)] ?? { x: 0, y: 0 },
+            width: MOVE_WIDTH,
+            height: heights.get(move.position) ?? 0,
             data: {
               move,
               view,
