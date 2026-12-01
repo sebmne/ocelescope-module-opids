@@ -7,13 +7,12 @@ Winkler, CAiSE 2024), and shows the alignments.
 - Backend module: [`backend-modules/opid-conformance`](backend-modules/opid-conformance/README.md)
   (hexagonal; OPIDs are Ocelescope resources)
 - Frontend module: [`frontend-modules/opid-conformance`](frontend-modules/opid-conformance/README.md)
-- Examples, also default logs in [`data/`](data/event_logs.json)
+- [Examples](examples/README.md), the logs also default logs in [`data/`](data/event_logs.json)
   (built by `uv run python scripts/build-example-logs.py`):
-  - [`examples/orders`](examples/orders/README.md): the OPID of Fig. 3 and the log of Example 1,
-    one case with swapped products. Its alignment has cost 8, as in Fig. 4.
-  - [`examples/partial-order`](examples/partial-order/README.md): a perfect alignment in the sense
-    of Def. 10 that oCoCoMoT misses (cost 2). It totally orders events that the trace graph
-    leaves unordered.
+  - the running example (Fig. 3, Example 1): its log, the same log with `pick item` naming the
+    order (as in Example 2, cost 8 as in Fig. 4), and its OPID;
+  - a counterexample to the optimality theorem: a log and an OPID for which oCoCoMoT returns
+    cost 2 while a perfect alignment exists.
 
 First-time setup:
 

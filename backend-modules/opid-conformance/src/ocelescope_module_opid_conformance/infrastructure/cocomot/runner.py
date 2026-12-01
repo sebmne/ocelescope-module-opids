@@ -141,21 +141,24 @@ def _decode(encoding: Any, model: Any, node_ids: dict[int, str]) -> dict[str, An
         markings.append(marking)
 
     # Walk the edit-distance matrix back from the end, as `Encoding.decode_alignment` does,
-    # but keep which run step and which event each move covers.
-    distances, moves = encoding._distance_vars, []
+    # but keep which run step and which event each move covers. Each move costs what Def. 11
+    # says, not the difference of the matrix entries: oCoCoMoT's first column miscounts log moves
+    # before the first model step, so differences can even be negative.
+    moves = []
     i, j = run_length, len(trace)
     while i >= 0 and j >= 0 and (i > 0 or j > 0):
-        cost_here = model.eval_int(distances[i][j])
         if model.eval_bool(encoding._vs_mod_move[i][j]):
             kind, step, event = "model", i - 1, None
+            cost = 0 if run[step]["silent"] else len(run[step]["objects"])
             i -= 1
         elif model.eval_bool(encoding._vs_sync_move[i][j]):
             kind, step, event = "sync", i - 1, j - 1
+            cost = 0
             i, j = i - 1, j - 1
         else:
             kind, step, event = "log", None, j - 1
+            cost = len(trace[event].get_objects())
             j -= 1
-        cost = cost_here - model.eval_int(distances[i][j])
         moves.append(
             {
                 "kind": kind,
@@ -167,7 +170,8 @@ def _decode(encoding: Any, model: Any, node_ids: dict[int, str]) -> dict[str, An
     moves.reverse()
 
     return {
-        "cost": encoding.decode_alignment_cost(model),
+        "cost": sum(move["cost"] for move in moves),
+        "reported_cost": encoding.decode_alignment_cost(model),
         "run": run,
         "markings": markings,
         "moves": moves,

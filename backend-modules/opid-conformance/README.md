@@ -128,7 +128,7 @@ Known limitations:
 `pnpm run check:backend` (repository root) runs ruff, pyright, import-linter and pytest. The
 HTTP tests use real Ocelescope sessions. The alignment tests run oCoCoMoT's own examples,
 whose file names end in the expected cost, and the running example of the paper
-(`examples/orders`). They are skipped when oCoCoMoT is not checked out. Pure domain tests run
+(`examples/running-example*`) and the counterexample (`examples/counterexample*`). They are skipped when oCoCoMoT is not checked out. Pure domain tests run
 on their own:
 
 ```sh

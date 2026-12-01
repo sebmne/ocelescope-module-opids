@@ -11,8 +11,9 @@ from ocelescope import OCEL
 
 ROOT = Path(__file__).resolve().parents[1]
 LOGS = {
-    "examples/orders/orders-log.jsonocel": "data/event_logs/orders.db",
-    "examples/partial-order/log.jsonocel": "data/event_logs/partial-order.db",
+    "examples/running-example.jsonocel": "data/event_logs/running-example.db",
+    "examples/running-example-pick-item-with-order.jsonocel": "data/event_logs/running-example-pick-item-with-order.db",
+    "examples/counterexample.jsonocel": "data/event_logs/counterexample.db",
 }
 
 for source, target in LOGS.items():

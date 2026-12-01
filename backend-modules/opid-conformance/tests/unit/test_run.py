@@ -18,7 +18,9 @@ LOG = EventLog(
     object_types={"o1": "order", "o2": "order"},
 )
 GRAPHS = (TraceGraph(index=0, events=(0,), objects=("o1",)), TraceGraph(index=1, events=(1,), objects=("o2",)))
-LOG_MOVE_ONLY = Alignment(cost=1, run=(), markings=({},), moves=(Move(kind="log", cost=1, step=None, event=0),))
+LOG_MOVE_ONLY = Alignment(
+    cost=1, reported_cost=1, run=(), markings=({},), moves=(Move(kind="log", cost=1, step=None, event=0),)
+)
 
 
 def start() -> Run:
@@ -63,6 +65,8 @@ def test_a_trace_graph_with_its_events() -> None:
 
 def test_alignments_are_consistent() -> None:
     with pytest.raises(ValueError, match="sum of its move costs"):
-        Alignment(cost=2, run=(), markings=({},), moves=(Move(kind="log", cost=1, step=None, event=0),))
+        Alignment(
+            cost=2, reported_cost=2, run=(), markings=({},), moves=(Move(kind="log", cost=1, step=None, event=0),)
+        )
     with pytest.raises(ValueError, match="wrong sides"):
         Move(kind="sync", cost=0, step=None, event=0)

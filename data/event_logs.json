@@ -9,17 +9,24 @@
 			"url": "https://doi.org/10.5281/zenodo.18373888"
 		},
 		{
-			"key": "orders",
-			"name": "Orders (Gianola et al., Example 1)",
+			"key": "running-example",
+			"name": "Running example",
 			"version": "1",
-			"file": "orders.db",
+			"file": "running-example.db",
 			"url": "https://doi.org/10.1007/978-3-031-61057-8_1"
 		},
 		{
-			"key": "partial-order",
-			"name": "Order before pick (partial order)",
+			"key": "running-example-pick-item-with-order",
+			"name": "Running example, pick item with order",
 			"version": "1",
-			"file": "partial-order.db"
+			"file": "running-example-pick-item-with-order.db",
+			"url": "https://doi.org/10.1007/978-3-031-61057-8_1"
+		},
+		{
+			"key": "counterexample",
+			"name": "Counterexample to Theorem 1",
+			"version": "1",
+			"file": "counterexample.db"
 		}
 	]
 }

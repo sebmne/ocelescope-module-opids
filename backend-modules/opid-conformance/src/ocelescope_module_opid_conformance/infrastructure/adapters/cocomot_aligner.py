@@ -104,6 +104,7 @@ def _outcome(message: dict[str, Any]) -> AlignmentOutcome:
         alignment = Alignment.model_validate(
             {
                 "cost": message["cost"],
+                "reported_cost": message["reported_cost"],
                 "run": message["run"],
                 "markings": message["markings"],
                 "moves": message["moves"],

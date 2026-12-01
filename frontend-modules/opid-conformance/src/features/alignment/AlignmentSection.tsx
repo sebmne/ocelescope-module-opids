@@ -6,6 +6,7 @@ import {
   Box,
   Flex,
   IconButton,
+  ReportedCost,
   Section,
   SegmentedControl,
   Spinner,
@@ -107,6 +108,7 @@ export default function AlignmentSection({
                 {showSilent ? <EyeIcon size={16} /> : <EyeOffIcon size={16} />}
               </IconButton>
             </Tooltip>
+            <ReportedCost cost={graph.alignment.cost} reported={graph.alignment.reportedCost} />
             <Tooltip content="Alignment cost">
               <Badge
                 size="3"

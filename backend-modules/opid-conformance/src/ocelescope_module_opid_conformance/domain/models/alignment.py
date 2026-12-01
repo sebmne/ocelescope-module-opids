@@ -24,7 +24,9 @@ class RunStep(Model):
 
 
 class Move(Model):
-    """A synchronous move pairs an event with a run step; log and model moves skip one side."""
+    """A synchronous move pairs an event with a run step; log and model moves skip one side.
+    Its cost is as in Def. 11: a log move costs its event's objects, a model move the objects it
+    binds (nothing if silent), a synchronous move nothing."""
 
     kind: MoveKind
     cost: int = Field(ge=0)
@@ -41,9 +43,13 @@ class Move(Model):
 
 
 class Alignment(Model):
-    """An optimal alignment: the model run with its markings, and the moves in order."""
+    """The alignment oCoCoMoT found: the model run with its markings, and the moves in order."""
 
     cost: int = Field(ge=0)
+    # The cost oCoCoMoT reports, its optimization objective. It can differ from the cost of the
+    # alignment it returns: its edit distance miscounts log moves before the first model step
+    # (examples/running-example: 13, reported 11).
+    reported_cost: int
     run: tuple[RunStep, ...]
     # The marking before the first step and after every step, by place id.
     markings: tuple[dict[str, tuple[Token, ...]], ...]

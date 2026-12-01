@@ -34,6 +34,7 @@ class TraceGraphResult(Model):
     object_types: dict[str, str]
     status: TraceGraphStatus
     cost: int | None = None
+    reported_cost: int | None = None
     seconds: float | None = None
     error: str | None = None
 
@@ -68,6 +69,7 @@ class _TraceGraphState(Model):
             object_types={o: object_types[o] for o in self.graph.objects if o in object_types},
             status=self.status,
             cost=outcome.alignment.cost if outcome and outcome.alignment else None,
+            reported_cost=outcome.alignment.reported_cost if outcome and outcome.alignment else None,
             seconds=outcome.seconds if outcome else None,
             error=outcome.error if outcome else None,
         )

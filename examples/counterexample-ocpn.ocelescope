@@ -1,0 +1,163 @@
+{
+  "places": [
+    {
+      "annotation": [],
+      "name": "new order",
+      "object_type": "order"
+    },
+    {
+      "annotation": [],
+      "name": "placed",
+      "object_type": "order"
+    },
+    {
+      "annotation": [],
+      "name": "assigned order",
+      "object_type": "order"
+    },
+    {
+      "annotation": [],
+      "name": "shipped",
+      "object_type": "order"
+    },
+    {
+      "annotation": [],
+      "name": "new product",
+      "object_type": "product"
+    },
+    {
+      "annotation": [],
+      "name": "assigned product",
+      "object_type": "product"
+    },
+    {
+      "annotation": [],
+      "name": "picked",
+      "object_type": "product"
+    },
+    {
+      "annotation": [],
+      "name": "delivered",
+      "object_type": "product"
+    }
+  ],
+  "transitions": [
+    {
+      "annotation": [],
+      "name": "place order",
+      "label": "place order"
+    },
+    {
+      "annotation": [],
+      "name": "assign",
+      "label": null
+    },
+    {
+      "annotation": [],
+      "name": "pick item",
+      "label": "pick item"
+    },
+    {
+      "annotation": [],
+      "name": "ship",
+      "label": "ship"
+    }
+  ],
+  "arcs": [
+    {
+      "annotation": [],
+      "source": "new order",
+      "target": "place order",
+      "type": "normal",
+      "weight": 1
+    },
+    {
+      "annotation": [],
+      "source": "place order",
+      "target": "placed",
+      "type": "normal",
+      "weight": 1
+    },
+    {
+      "annotation": [],
+      "source": "placed",
+      "target": "assign",
+      "type": "normal",
+      "weight": 1
+    },
+    {
+      "annotation": [],
+      "source": "new product",
+      "target": "assign",
+      "type": "normal",
+      "weight": 1
+    },
+    {
+      "annotation": [],
+      "source": "assign",
+      "target": "assigned order",
+      "type": "normal",
+      "weight": 1
+    },
+    {
+      "annotation": [],
+      "source": "assign",
+      "target": "assigned product",
+      "type": "normal",
+      "weight": 1
+    },
+    {
+      "annotation": [],
+      "source": "assigned product",
+      "target": "pick item",
+      "type": "normal",
+      "weight": 1
+    },
+    {
+      "annotation": [],
+      "source": "pick item",
+      "target": "picked",
+      "type": "normal",
+      "weight": 1
+    },
+    {
+      "annotation": [],
+      "source": "assigned order",
+      "target": "ship",
+      "type": "normal",
+      "weight": 1
+    },
+    {
+      "annotation": [],
+      "source": "picked",
+      "target": "ship",
+      "type": "normal",
+      "weight": 1
+    },
+    {
+      "annotation": [],
+      "source": "ship",
+      "target": "shipped",
+      "type": "normal",
+      "weight": 1
+    },
+    {
+      "annotation": [],
+      "source": "ship",
+      "target": "delivered",
+      "type": "normal",
+      "weight": 1
+    }
+  ],
+  "initial_marking": {
+    "new order": 1,
+    "new product": 1
+  },
+  "final_marking": {
+    "shipped": 1,
+    "delivered": 1
+  },
+  "_ocelescope_meta": {
+    "schema_hash": "b971a209faca6fd153aa64a906a3f03dd5a15666f95354be97c457e954d870bf"
+  }
+}

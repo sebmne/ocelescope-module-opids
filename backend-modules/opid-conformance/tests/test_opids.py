@@ -1,19 +1,18 @@
 from api import Api
 from conftest import needs_cocomot
 from logs import EXAMPLES, OTESTS
-from ocelescope_backend.app.internal.registry import registry_manager
 from ocelescope_backend.app.internal.session import Session
 
 from ocelescope_module_opid_conformance.infrastructure.opid_resource import OPIDResource
 
-FIG3 = (EXAMPLES / "orders" / "orders-opid.pnml").read_bytes()
+FIG3 = (EXAMPLES / "running-example-opid.pnml").read_bytes()
 
 
 def test_a_pnml_file_is_read_as_a_draft_and_kept_once_saved(api: Api, session: Session) -> None:
-    read = api.read_pnml("orders-opid.pnml", FIG3)
+    read = api.read_pnml("running-example-opid.pnml", FIG3)
     assert read.status_code == 200, read.text
     draft = read.json()
-    assert draft["name"] == "orders-opid"
+    assert draft["name"] == "running-example-opid"
     assert len(draft["opid"]["places"]) == 8
     assert session.list_resources() == []  # a draft is not kept
 
@@ -22,7 +21,7 @@ def test_a_pnml_file_is_read_as_a_draft_and_kept_once_saved(api: Api, session: S
     summary = created.json()
     assert summary == {
         "id": summary["id"],
-        "name": "orders-opid",
+        "name": "running-example-opid",
         "places": 8,
         "transitions": 6,
         "objectTypes": ["order", "product"],
@@ -30,11 +29,11 @@ def test_a_pnml_file_is_read_as_a_draft_and_kept_once_saved(api: Api, session: S
     # the host lists it among the session's resources, as an OPID, and can show it
     (resource,) = session.list_resources()
     assert (resource.id, resource.resource_type_label) == (summary["id"], "OPID")
-    instance = registry_manager.get_resource_instance(session.get_resource(summary["id"]).data)
+    instance = session.load_resource(summary["id"])
     assert isinstance(instance, OPIDResource)
     graph = instance.visualize()
     assert {node.id for node in graph.nodes} >= {"place_order", "ship", "items"}
-    assert {edge.label for edge in graph.edges} >= {"ν", "(o, P)", "(o, p)", "o", "P"}
+    assert {edge.label for edge in graph.edges} >= {"ν_o", "ν_p", "(o, P)", "(o, p)", "o", "P"}
     assert {edge.label for edge in graph.edges if edge.style and edge.style.dashed} == {"P", "(o, P)"}
 
     assert api.list_opids().json() == [summary]
@@ -44,7 +43,7 @@ def test_a_pnml_file_is_read_as_a_draft_and_kept_once_saved(api: Api, session: S
 
 
 def test_an_edited_opid_replaces_the_saved_one(api: Api, session: Session) -> None:
-    draft = api.read_pnml("orders-opid.pnml", FIG3).json()
+    draft = api.read_pnml("running-example-opid.pnml", FIG3).json()
     opid_id = api.save_opid(draft).json()["id"]
 
     places = draft["opid"]["places"]
@@ -74,9 +73,8 @@ def test_positions_survive_pnml() -> None:
 
 def test_other_resources_are_no_opids(api: Api, session: Session) -> None:
     from ocelescope import PetriNet
-    from ocelescope_backend.app.internal.model.resource import ResourceStore
 
-    other = session.add_resource(ResourceStore.from_resource(PetriNet(), name="a net"))
+    other = session.add_resource(PetriNet(), name="a net")
     assert api.list_opids().json() == []
     assert api.get_opid(other).status_code == 404
     assert api.get_opid("nope").status_code == 404
@@ -94,7 +92,7 @@ def test_nets_that_are_no_opids_are_rejected(api: Api) -> None:
     assert "has the types order, its place has the color order, product" in response.json()["detail"]
 
     # an edited net is checked as it is saved
-    draft = api.read_pnml("orders-opid.pnml", FIG3).json()
+    draft = api.read_pnml("running-example-opid.pnml", FIG3).json()
     draft["opid"]["arcs"][0]["inscription"][0]["type"] = "product"  # ν of an order place
     response = api.save_opid(draft)
     assert response.status_code == 422

@@ -39,5 +39,6 @@ export {
 export { default as ObjectChips } from "./ObjectChips";
 export { default as ObjectDots } from "./ObjectDots";
 export { default as Page } from "./Page";
+export { default as ReportedCost } from "./ReportedCost";
 export { default as RoutedEdge, type RoutedEdgeData } from "./RoutedEdge";
 export { default as Section } from "./Section";

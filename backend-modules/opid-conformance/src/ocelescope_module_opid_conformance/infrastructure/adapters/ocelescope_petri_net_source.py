@@ -1,7 +1,6 @@
 from ocelescope import PetriNet
 from ocelescope.resource.default.petri_net import ArcType
 from ocelescope_backend.app.internal.exceptions import NotFound
-from ocelescope_backend.app.internal.model.resource import ResourceStore
 from ocelescope_backend.app.internal.session import Session
 
 from ocelescope_module_opid_conformance.domain.exceptions import UnknownPetriNet
@@ -35,11 +34,10 @@ class OcelescopePetriNetSource:
             raise UnknownPetriNet(net_id) from error
         if stored.schema_hash != PetriNet.get_schema_hash():
             raise UnknownPetriNet(net_id)
-        return stored.name, _to_net(stored)
+        return stored.name, _to_net(self._session.load_resource(net_id, PetriNet))
 
 
-def _to_net(stored: ResourceStore) -> ObjectCentricNet:
-    net = PetriNet.model_validate({k: v for k, v in stored.data.items() if not k.startswith("_")})
+def _to_net(net: PetriNet) -> ObjectCentricNet:
     return ObjectCentricNet(
         places=tuple(
             NetPlace(

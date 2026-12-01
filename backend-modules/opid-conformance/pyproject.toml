@@ -6,7 +6,7 @@ description = "Object-centric conformance alignments for OPIDs, computed with oC
 authors = [{ name = "Sebastian Menne" }]
 requires-python = ">=3.11"
 dependencies = [
-  "ocelescope-backend>=0.10.1,<0.11.0",
+  "ocelescope-backend>=0.10.2,<0.11.0",
   "pydantic>=2.11",
   "python-multipart>=0.0.9",
   # oCoCoMoT (run from a checkout, see infrastructure/cocomot/checkout.py) needs the Yices

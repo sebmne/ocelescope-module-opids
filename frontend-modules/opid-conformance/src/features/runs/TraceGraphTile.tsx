@@ -1,6 +1,6 @@
 import { ListIcon, TimerIcon } from "lucide-react";
 import { useState } from "react";
-import { Card, Flex, ObjectDots, Spinner, Text, Tooltip } from "../../components";
+import { Card, Flex, ObjectDots, ReportedCost, Spinner, Text, Tooltip } from "../../components";
 import { seconds } from "../../lib/format";
 import { costColor, statusOf } from "../../lib/status";
 import type { TraceGraphResult } from "./useRuns";
@@ -45,15 +45,18 @@ export default function TraceGraphTile({
       <Flex direction="column" gap="2">
         <Flex justify="between" align="start">
           {aligned ? (
-            <Tooltip content="Alignment cost">
-              <Text
-                size="6"
-                weight="bold"
-                style={{ color: accent, fontVariantNumeric: "tabular-nums" }}
-              >
-                {graph.cost}
-              </Text>
-            </Tooltip>
+            <Flex gap="1" align="center">
+              <Tooltip content="Alignment cost">
+                <Text
+                  size="6"
+                  weight="bold"
+                  style={{ color: accent, fontVariantNumeric: "tabular-nums" }}
+                >
+                  {graph.cost}
+                </Text>
+              </Tooltip>
+              <ReportedCost cost={graph.cost} reported={graph.reportedCost} size={14} />
+            </Flex>
           ) : graph.status === "aligning" ? (
             <Spinner size="3" />
           ) : (

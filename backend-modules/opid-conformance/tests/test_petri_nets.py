@@ -5,7 +5,6 @@ from conftest import finished_run, needs_cocomot
 from logs import EXAMPLES
 from ocelescope import OCEL, PetriNet
 from ocelescope.resource.default.petri_net import Arc, ArcType, Place, Transition
-from ocelescope_backend.app.internal.model.resource import ResourceStore
 from ocelescope_backend.app.internal.session import Session
 
 
@@ -34,7 +33,7 @@ def fig1a() -> PetriNet:
 
 
 def test_a_petri_net_is_encoded_by_remark_1(api: Api, session: Session) -> None:
-    net_id = session.add_resource(ResourceStore.from_resource(fig1a(), name="discovered"))
+    net_id = session.add_resource(fig1a(), name="discovered")
     assert api.list_petri_nets().json() == [
         {"id": net_id, "name": "discovered", "places": 8, "transitions": 4, "objectTypes": ["order", "product"]}
     ]
@@ -72,7 +71,7 @@ def test_a_petri_net_is_encoded_by_remark_1(api: Api, session: Session) -> None:
 def test_what_remark_1_cannot_encode_is_rejected(api: Api, session: Session) -> None:
     net = fig1a()
     net.arcs[0] = net.arcs[0].model_copy(update={"weight": 2})
-    net_id = session.add_resource(ResourceStore.from_resource(net, name="weighted"))
+    net_id = session.add_resource(net, name="weighted")
     response = api.convert_petri_net(net_id)
     assert response.status_code == 422
     assert "weight 2" in response.json()["detail"]
@@ -82,23 +81,16 @@ def test_what_remark_1_cannot_encode_is_rejected(api: Api, session: Session) -> 
 @needs_cocomot
 def test_the_encoded_net_misses_the_wrong_shipments(api: Api, session: Session) -> None:
     """Example 1: the object-centric Petri net of Fig. 1(a) does not track which products belong
-    to which order, so the swapped shipments of the log are synchronous moves (Fig. 1(b)), while
-    the OPID of Fig. 3 costs 8. In this log, pick item also names the order, which Fig. 1(a)'s
-    pick item does not take: a log move (2 objects) and a model move (1) each, cost 6."""
-    net_id = session.add_resource(ResourceStore.from_resource(fig1a(), name="fig1a"))
+    to which order, so the log, which ships the products with the wrong orders, fits it (Fig.
+    1(b)): every event is a synchronous move. The OPID of Fig. 3 does not let it pass."""
+    net_id = session.add_resource(fig1a(), name="fig1a")
     opid_id = api.save_opid(api.convert_petri_net(net_id).json()).json()["id"]
-    ocel_id = session.add_ocel(OCEL.read(EXAMPLES / "orders" / "orders-log.jsonocel"), name="orders")
+    ocel_id = session.add_ocel(OCEL.read(EXAMPLES / "running-example.jsonocel"), name="running example")
     run = finished_run(api, api.start_run(opid_id, ocel_id).json()["id"])
-    assert [(g["status"], g["cost"]) for g in run["traceGraphs"]] == [("aligned", 6)]
+    assert [(g["status"], g["cost"]) for g in run["traceGraphs"]] == [("aligned", 0)]
 
     graph = api.get_trace_graph(run["id"], 0).json()
     alignment = graph["alignment"]
-    activity = {e["index"]: e["activity"] for e in graph["log"]}
-    ships = [m for m in alignment["moves"] if m["event"] is not None and activity[m["event"]] == "ship"]
-    assert [m["kind"] for m in ships] == ["sync", "sync"]
-    deviations = sorted(
-        (m["kind"], m["cost"], activity[m["event"]] if m["event"] is not None else alignment["run"][m["step"]]["label"])
-        for m in alignment["moves"]
-        if m["cost"]
-    )
-    assert deviations == [("log", 2, "pick item")] * 2 + [("model", 1, "pick item")] * 2
+    synced = sorted(m["event"] for m in alignment["moves"] if m["kind"] == "sync")
+    assert synced == sorted(e["index"] for e in graph["log"])
+    assert all(alignment["run"][m["step"]]["silent"] for m in alignment["moves"] if m["kind"] == "model")

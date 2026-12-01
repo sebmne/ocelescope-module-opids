@@ -1,0 +1,279 @@
+{
+  "places": [
+    {
+      "id": "new_order",
+      "color": [
+        "order"
+      ],
+      "final": false,
+      "position": null
+    },
+    {
+      "id": "new_product",
+      "color": [
+        "product"
+      ],
+      "final": false,
+      "position": null
+    },
+    {
+      "id": "placed",
+      "color": [
+        "order"
+      ],
+      "final": false,
+      "position": null
+    },
+    {
+      "id": "assigned_order",
+      "color": [
+        "order"
+      ],
+      "final": false,
+      "position": null
+    },
+    {
+      "id": "assigned_product",
+      "color": [
+        "product"
+      ],
+      "final": false,
+      "position": null
+    },
+    {
+      "id": "picked",
+      "color": [
+        "product"
+      ],
+      "final": false,
+      "position": null
+    },
+    {
+      "id": "shipped",
+      "color": [
+        "order"
+      ],
+      "final": true,
+      "position": null
+    },
+    {
+      "id": "delivered",
+      "color": [
+        "product"
+      ],
+      "final": true,
+      "position": null
+    }
+  ],
+  "transitions": [
+    {
+      "id": "create_order",
+      "label": "create order",
+      "silent": true,
+      "position": null
+    },
+    {
+      "id": "create_product",
+      "label": "create product",
+      "silent": true,
+      "position": null
+    },
+    {
+      "id": "place_order",
+      "label": "place order",
+      "silent": false,
+      "position": null
+    },
+    {
+      "id": "assign",
+      "label": "assign",
+      "silent": true,
+      "position": null
+    },
+    {
+      "id": "pick_item",
+      "label": "pick item",
+      "silent": false,
+      "position": null
+    },
+    {
+      "id": "ship",
+      "label": "ship",
+      "silent": false,
+      "position": null
+    }
+  ],
+  "arcs": [
+    {
+      "source": "create_order",
+      "target": "new_order",
+      "inscription": [
+        {
+          "name": "nu",
+          "type": "order",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    },
+    {
+      "source": "create_product",
+      "target": "new_product",
+      "inscription": [
+        {
+          "name": "nu",
+          "type": "product",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    },
+    {
+      "source": "new_order",
+      "target": "place_order",
+      "inscription": [
+        {
+          "name": "o",
+          "type": "order",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    },
+    {
+      "source": "place_order",
+      "target": "placed",
+      "inscription": [
+        {
+          "name": "o",
+          "type": "order",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    },
+    {
+      "source": "placed",
+      "target": "assign",
+      "inscription": [
+        {
+          "name": "o",
+          "type": "order",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    },
+    {
+      "source": "new_product",
+      "target": "assign",
+      "inscription": [
+        {
+          "name": "p",
+          "type": "product",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    },
+    {
+      "source": "assign",
+      "target": "assigned_order",
+      "inscription": [
+        {
+          "name": "o",
+          "type": "order",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    },
+    {
+      "source": "assign",
+      "target": "assigned_product",
+      "inscription": [
+        {
+          "name": "p",
+          "type": "product",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    },
+    {
+      "source": "assigned_product",
+      "target": "pick_item",
+      "inscription": [
+        {
+          "name": "p",
+          "type": "product",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    },
+    {
+      "source": "pick_item",
+      "target": "picked",
+      "inscription": [
+        {
+          "name": "p",
+          "type": "product",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    },
+    {
+      "source": "assigned_order",
+      "target": "ship",
+      "inscription": [
+        {
+          "name": "o",
+          "type": "order",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    },
+    {
+      "source": "picked",
+      "target": "ship",
+      "inscription": [
+        {
+          "name": "p",
+          "type": "product",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    },
+    {
+      "source": "ship",
+      "target": "shipped",
+      "inscription": [
+        {
+          "name": "o",
+          "type": "order",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    },
+    {
+      "source": "ship",
+      "target": "delivered",
+      "inscription": [
+        {
+          "name": "p",
+          "type": "product",
+          "isList": false
+        }
+      ],
+      "exactSynchronization": false
+    }
+  ],
+  "_ocelescope_meta": {
+    "schema_hash": "3e9d61c64df20074d6d790bef82562380e0c4576ca21b55fcaa54ae4f2b3d1db"
+  }
+}

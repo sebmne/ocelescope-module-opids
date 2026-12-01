@@ -8,7 +8,7 @@ from ocelescope_module_opid_conformance.domain.exceptions import InvalidOPID
 from ocelescope_module_opid_conformance.infrastructure.cocomot import checkout
 from ocelescope_module_opid_conformance.infrastructure.pnml import read_pnml, write_pnml
 
-FIG3 = Path(__file__).resolve().parents[4] / "examples" / "orders" / "orders-opid.pnml"
+FIG3 = Path(__file__).resolve().parents[4] / "examples" / "running-example-opid.pnml"
 NETS = [FIG3, *sorted((checkout.DEFAULT_PATH / "otests").glob("*/net*.pnml"))]
 
 
